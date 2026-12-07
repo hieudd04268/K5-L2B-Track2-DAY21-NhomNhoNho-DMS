@@ -1,8 +1,8 @@
 {
   "before": {
-    "decision": "Hold",
+    "decision": "Rework (batch)",
     "reasons": [
-      "no adjudicated reference / gold for the sample"
+      "systemic error found: A_landmark_points, A_landmark_faces"
     ],
     "rates": {
       "A_state_frames": {
@@ -28,9 +28,9 @@
     }
   },
   "after": {
-    "decision": "Hold",
+    "decision": "Rework (batch)",
     "reasons": [
-      "no adjudicated reference / gold for the sample"
+      "error rate > 10% in layer(s) ['A_landmark_faces']"
     ],
     "rates": {
       "A_state_frames": {

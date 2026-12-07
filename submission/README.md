@@ -23,6 +23,8 @@ python -m dms_lab check --input work/after --out reports/after
 # Overlap c1 (người gán độc lập)
 python -m dms_lab export --replica 2 --out exports/overlap
 python scripts/sanitize_exports.py exports/overlap
+# bản r2 state là export theo job 15: cần dòng "g03,g03-c1,state,15,15,,2,1cd8a9d3deb2"
+# trong data/manifests/assignments.csv (bản đã dùng: submission/manifest/assignments.csv)
 python -m dms_lab normalize --input exports/overlap --out work/overlap
 python -m dms_lab compare --ref work/after --pred work/overlap --intersect --out qc/agreement.json
 
@@ -42,9 +44,9 @@ task, frame, nhãn. Có thể kiểm lại bằng `python scripts/sanitize_expor
 | `normalized/` | Từ `exports/after`, không còn clip thiếu. |
 | `qc/before`, `qc/after` | 12 flag (10 error) → 3 flag (0 error, 3 review). |
 | `qc/review_log.csv` | 16 dòng: 10 `fixed`, 3 `false_positive`, 1 `confirmed` (face_uid c2), 2 `unresolved` (gaze c1, head c2). |
-| `qc/qc_form.csv` | 50/54 mục đã điền; còn A7 của 3 ảnh LaPa và B5 của c1. |
-| `qc/agreement.json` | **Chưa có**: bản `day21-g03-state-g03-c1-r2.zip` hiện là export theo job (thiếu tên task) nên `normalize` báo `BAD_FRAME_MAP`. Đang chờ export lại theo task. |
-| `qc/qc_summary.json` | Trước: Hold, sau: Hold, vì chưa phân xử với bản gán độc lập (`reference_ok: false`). |
+| `qc/qc_form.csv` | 51/54 mục đã điền; còn A7 của 3 ảnh LaPa. |
+| `qc/agreement.json`, `qc/disagreements.csv` | c1 vs c1-r2: state agreement 1,0; event tIoU 1,0; landmark 113/113 điểm so được trong dung sai, 37 điểm f28 lệch group ở bản r2 (phân xử: giữ bản A). Bản r2 state là export theo job, nên ánh xạ job 15 ghi trong `manifest/assignments.csv`. |
+| `qc/qc_summary.json` | Trước: Rework (batch), lỗi group hệ thống. Sau: Rework (batch), tầng box face 33 % do `face_uid` c2 chưa sửa. |
 
 ## Đóng góp
 

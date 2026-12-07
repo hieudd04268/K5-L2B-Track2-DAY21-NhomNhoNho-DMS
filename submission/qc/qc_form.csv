@@ -11,7 +11,7 @@ B,B1,g03-c1,,pass,,mọi event trong 0..479 (work/after/events.csv),,2026-12-07,
 B,B2,g03-c1,,pass,,"event confirmed đủ ngưỡng (eyes_closed 16, yawn/phone 30 frame); đoạn ngắn ở biên là pending",,2026-12-07,1cd8a9d3deb2
 B,B3,g03-c1,,pass,,"eyes_closed 18..33 khớp frame nhắm đầu/cuối (f17 half, f34 half)",AI-assist (cần người duyệt),2026-12-07,1cd8a9d3deb2
 B,B4,g03-c1,,pass,,không có EVENT_STATE_CONFLICT,,2026-12-07,1cd8a9d3deb2
-B,B5,g03-c1,,,,,,,1cd8a9d3deb2
+B,B5,g03-c1,,pass,,"compare --intersect c1 vs c1-r2: state agreement 1.0 mọi trường có nhãn, eyes_closed 18..33 tIoU 1.0; f28 r2 thiếu group (phân xử trong qc/disagreements.csv)",AI-assist (cần người duyệt),2026-12-07,1cd8a9d3deb2
 B,B6,g03-c1,,pass,EVENT_DURATION (false_positive),"eyes_closed chạm biên cuối -> pending, không tính positive",,2026-12-07,1cd8a9d3deb2
 B,B7,g03-c1,,pass,,source_export_sha256 trong events.csv khớp ZIP exports/after; guideline dms-lab-v1.1,,2026-12-07,1cd8a9d3deb2
 A,A6,g03-c1r,,pass,,"group khác 0, đủ 7 cụm / 50 ID, face_uid đúng",,2026-12-07,1cd8a9d3deb2

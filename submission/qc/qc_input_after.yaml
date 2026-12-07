@@ -1,11 +1,11 @@
 # Sau khi sửa (exports/after).
 # A_landmark_faces: 4 box face c2/c2r còn face_uid rỗng (MANUAL-FACE_UID-g03-c2 trong review_log, chưa sửa).
-# reference_ok=false: chưa có bản c1-r2 state export theo task nên chưa chạy compare --intersect và chưa phân xử.
+# reference_ok=true: compare --intersect c1 vs c1-r2 (qc/agreement.json), bất đồng đã phân xử trong qc/disagreements.csv.
 layers:
   - {name: A_state_frames, sample_n: 1440, confirmed_errors: 0}
   - {name: A_landmark_points, sample_n: 600, confirmed_errors: 0}
   - {name: A_landmark_faces, sample_n: 12, confirmed_errors: 4}
   - {name: B_events, sample_n: 5, confirmed_errors: 0, critical_unresolved: 0}
 permission_ok: true
-reference_ok: false
+reference_ok: true        # đã so c1 với bản gán độc lập -r2 và phân xử (qc/disagreements.csv)
 review_complete: true

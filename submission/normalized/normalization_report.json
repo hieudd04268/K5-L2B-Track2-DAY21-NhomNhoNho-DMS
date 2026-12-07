@@ -107,7 +107,7 @@
   "manifest_sha256": {
     "clips.csv": "1cd8a9d3deb2aafb4f824fced733ccd016876136869fb5a1b53158a1823c6c28",
     "frame_map.csv": "77f390dc14c6e0a22dff96ae12ebf068928158d30cffcb1c52fa460dae76b660",
-    "assignments.csv": "a48c56d8a5dfe9cb213a170a47e5221e619f3994cef12e79cb31e129b850fbf1"
+    "assignments.csv": "ea89dc76cd8f080da8fa24efa2e232002851ef4db3fe9889629c26bf28a84be6"
   },
   "inputs": [
     {

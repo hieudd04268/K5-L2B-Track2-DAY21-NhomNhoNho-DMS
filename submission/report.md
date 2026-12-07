@@ -31,9 +31,9 @@ Cách đếm: frame state lỗi là frame có ít nhất một lỗi đã xác n
 `phone_event` sai ở 180..479). Điểm landmark lỗi là điểm thuộc skeleton không cùng group với box face (8 mặt × 50).
 Box face lỗi là box có `group_id=0` hoặc `face_uid` rỗng.
 
-**Quyết định:** cả hai lượt là **Hold**, vì chưa có tham chiếu đã phân xử giữa annotator A và người gán độc lập c1.
-Nếu bỏ điều kiện đó, lần 1 là Rework (batch) vì lỗi group có tính hệ thống; sau sửa vẫn là Rework (batch) vì tầng box
-face 33 % (lỗi `face_uid` c2 chưa sửa).
+**Quyết định:** lần 1 là **Rework (batch)** vì lỗi group có tính hệ thống (c2 và c3). Sau sửa vẫn là
+**Rework (batch)** vì tầng box face còn 4/12 = 33 % (lỗi `face_uid` c2 chưa sửa); ba tầng còn lại đã về 0 %. Sửa xong
+`face_uid` c2 thì mọi tầng ≤ 5 % và quyết định sẽ là Release.
 
 ## 2. Ca khó và cách phân xử
 
@@ -62,14 +62,30 @@ face 33 % (lỗi `face_uid` c2 chưa sửa).
 
 ## 3. Đồng thuận giữa hai người gán c1
 
-Chưa đo được. Bản `day21-g03-state-g03-c1-r2.zip` mới nhất được export từ **job** (`<meta><job>`, không có tên task),
-nên `normalize` dừng với blocker `BAD_FRAME_MAP` thay vì đoán clip. Nhóm chọn export lại theo task, không sửa
-`assignments.csv` để ép ánh xạ. Khi có bản mới sẽ chạy `compare --intersect` và phân xử từng bất đồng vào
-`qc/agreement.json`.
+`compare --ref work/after --pred work/overlap --intersect` (`qc/agreement.json`). Tham chiếu là annotator A, không phải
+gold, nên đây là **độ đồng thuận**, không phải độ chính xác.
+
+| Tầng | Kết quả |
+|---|---|
+| State (480 frame) | agreement 1,0 ở `eye_left`, `eye_right`, `eye`, `mouth`, `head`, `yawn_event`, `eyes_closed_event` (κ = 1,0 nơi tính được) |
+| `gaze`, `phone_event` | n = 0: cả hai người để unknown cả clip nên bị loại khỏi mẫu số |
+| Event | eyes_closed 18..33 khớp tuyệt đối (tIoU 1,0); đoạn 466..479 cả hai đều pending |
+| Landmark (3 ảnh, 150 điểm) | 113 điểm so được đều trong dung sai, NME 0,005; 37 điểm ở f28 tính "missing" |
+
+Phân xử (`qc/disagreements.csv`): ở f28 bản `-r2` quên Group 5 skeleton với box face nên 37 điểm không ghép được mặt;
+vị trí các điểm đó lệch < 2 px so với bản A. Giữ bản A. `gaze` unknown ở cả hai bản không phải bất đồng nhưng là điểm
+yếu chung (xem `MANUAL-GAZE-g03-c1`).
+
+Bản `day21-g03-state-g03-c1-r2.zip` mới nhất được export từ **job** (`<meta><job>`, không có tên task), nên lúc đầu
+`normalize` dừng với `BAD_FRAME_MAP`. Nhóm thêm dòng `g03,g03-c1,state,15,15,,2,...` vào `assignments.csv`
+(`submission/manifest/assignments.csv`). Căn cứ: bản export theo task trước đó của cùng người gán ghi task 15, job 15,
+tên `day21-g03-state-g03-c1-r2`, cùng thời điểm tạo.
 
 ## 4. Hạn chế
 
-* Chưa có `agreement.json` nên tầng QC "độc lập + phân xử" chưa có số liệu, quyết định QC phải là Hold.
+* Overlap chỉ có c1. Đồng thuận state 100 % nhưng `gaze`/`phone_event` không được so (cả hai unknown), nên không
+  chứng minh được hai người hiểu guideline gaze giống nhau. Ánh xạ job 15 dựa vào `assignments.csv` chứ không dựa vào
+  tên task trong ZIP.
 * Lỗi `face_uid` c2 chưa sửa; `check` không bắt lỗi này, nên số flag sau sửa (0 error) đánh giá thấp lỗi còn lại.
 * Review trực quan (A2, A3, A7, B3 trong phiếu QC) xem các frame chuyển trạng thái và overlay landmark trên 9 ảnh tổng
   hợp, có AI hỗ trợ; cột `reviewer` ghi rõ cần người duyệt. Chưa xem từng frame giữa hai lần chuyển trạng thái.

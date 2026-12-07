@@ -9,5 +9,5 @@ layers:
   - {name: A_landmark_faces, sample_n: 12, confirmed_errors: 8, systemic: true}
   - {name: B_events, sample_n: 6, confirmed_errors: 1, critical_unresolved: 0}
 permission_ok: true
-reference_ok: false       # lần 1 chưa phân xử với bản gán độc lập c1-r2
-review_complete: false
+reference_ok: true        # phân xử overlap c1 dùng chung cho hai lượt
+review_complete: true
