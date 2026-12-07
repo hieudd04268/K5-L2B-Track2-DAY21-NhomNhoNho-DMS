@@ -1,15 +1,15 @@
 layer,item_id,clip_id,sample_id,result,issue_id,evidence,reviewer,reviewed_at,version
 A,A1,g03-c1,,pass,,reports/after: 0 flag error/blocker; không có SCHEMA_ENUM / EYE_AGGREGATE_MISMATCH,,2026-12-07,1cd8a9d3deb2
-A,A2,g03-c1,,,,,,,1cd8a9d3deb2
-A,A3,g03-c1,,,,,,,1cd8a9d3deb2
+A,A2,g03-c1,,pass,,"f17/f34/f70 half, f18-33 closed, f71-85 closed khớp hình; f188-193 một mắt nhắm -> eye=unknown asymmetric",AI-assist (cần người duyệt),2026-12-07,1cd8a9d3deb2
+A,A3,g03-c1,,n/a,,không có kính/khẩu trang/tay che,AI-assist (cần người duyệt),2026-12-07,1cd8a9d3deb2
 A,A4,g03-c1,,pass,,clips.csv modality=synthetic_rgb; không ghi ảnh xám thành NIR,,2026-12-07,1cd8a9d3deb2
 A,A5,g03-c1,,pass,,review_reason có ở mọi đoạn unknown/occluded (work/after/unknown.csv); không có flag thiếu review_reason,,2026-12-07,1cd8a9d3deb2
 A,A6,g03-c1,,pass,,"group khác 0, đủ 7 cụm / 50 ID, face_uid đúng",,2026-12-07,1cd8a9d3deb2
-A,A7,g03-c1,,,,,,,1cd8a9d3deb2
+A,A7,g03-c1,,pass,,"overlay f28/f81/f191: điểm đúng thứ tự ID, mi trên/dưới trùng khi nhắm (hợp lệ)",AI-assist (cần người duyệt),2026-12-07,1cd8a9d3deb2
 A,A8,g03-c1,,pass,,driver_id=drv-g03 (c2 đã sửa MISSING_DRIVER); permission_ref trong clips.csv; preflight PASS,,2026-12-07,1cd8a9d3deb2
 B,B1,g03-c1,,pass,,mọi event trong 0..479 (work/after/events.csv),,2026-12-07,1cd8a9d3deb2
 B,B2,g03-c1,,pass,,"event confirmed đủ ngưỡng (eyes_closed 16, yawn/phone 30 frame); đoạn ngắn ở biên là pending",,2026-12-07,1cd8a9d3deb2
-B,B3,g03-c1,,,,,,,1cd8a9d3deb2
+B,B3,g03-c1,,pass,,"eyes_closed 18..33 khớp frame nhắm đầu/cuối (f17 half, f34 half)",AI-assist (cần người duyệt),2026-12-07,1cd8a9d3deb2
 B,B4,g03-c1,,pass,,không có EVENT_STATE_CONFLICT,,2026-12-07,1cd8a9d3deb2
 B,B5,g03-c1,,,,,,,1cd8a9d3deb2
 B,B6,g03-c1,,pass,EVENT_DURATION (false_positive),"eyes_closed chạm biên cuối -> pending, không tính positive",,2026-12-07,1cd8a9d3deb2
@@ -18,16 +18,16 @@ A,A6,g03-c1r,,pass,,"group khác 0, đủ 7 cụm / 50 ID, face_uid đúng",,202
 A,A7,g03-c1r,,,,,,,1cd8a9d3deb2
 A,A8,g03-c1r,,pass,,driver_id=drv-g03 (c2 đã sửa MISSING_DRIVER); permission_ref trong clips.csv; preflight PASS,,2026-12-07,1cd8a9d3deb2
 A,A1,g03-c2,,pass,,reports/after: 0 flag error/blocker; không có SCHEMA_ENUM / EYE_AGGREGATE_MISMATCH,,2026-12-07,1cd8a9d3deb2
-A,A2,g03-c2,,,,,,,1cd8a9d3deb2
-A,A3,g03-c2,,,,,,,1cd8a9d3deb2
+A,A2,g03-c2,,pass,,"f350-351 half, f352-356 closed, f357-358 half khớp hình",AI-assist (cần người duyệt),2026-12-07,1cd8a9d3deb2
+A,A3,g03-c2,,pass,,"mặt ra khỏi khung f53-63: track outside, mọi trường unknown",AI-assist (cần người duyệt),2026-12-07,1cd8a9d3deb2
 A,A4,g03-c2,,pass,,clips.csv modality=simulated_gray; không ghi ảnh xám thành NIR,,2026-12-07,1cd8a9d3deb2
 A,A5,g03-c2,,pass,,review_reason có ở mọi đoạn unknown/occluded (work/after/unknown.csv); không có flag thiếu review_reason,,2026-12-07,1cd8a9d3deb2
 A,A6,g03-c2,,fail,MANUAL-FACE_UID-g03-c2,group đã sửa (BAD_GROUP fixed) nhưng face_uid còn rỗng ở box face,,2026-12-07,1cd8a9d3deb2
-A,A7,g03-c2,,,,,,,1cd8a9d3deb2
+A,A7,g03-c2,,pass,,"overlay f120/f216/f261: viền mắt, môi, lông mày đúng vị trí và thứ tự",AI-assist (cần người duyệt),2026-12-07,1cd8a9d3deb2
 A,A8,g03-c2,,pass,,driver_id=drv-g03 (c2 đã sửa MISSING_DRIVER); permission_ref trong clips.csv; preflight PASS,,2026-12-07,1cd8a9d3deb2
 B,B1,g03-c2,,pass,,mọi event trong 0..479 (work/after/events.csv),,2026-12-07,1cd8a9d3deb2
 B,B2,g03-c2,,pass,,"event confirmed đủ ngưỡng (eyes_closed 16, yawn/phone 30 frame); đoạn ngắn ở biên là pending",,2026-12-07,1cd8a9d3deb2
-B,B3,g03-c2,,,,,,,1cd8a9d3deb2
+B,B3,g03-c2,,pass,,"phone 99..128 khớp frame cầm điện thoại (f98, f129 không có)",AI-assist (cần người duyệt),2026-12-07,1cd8a9d3deb2
 B,B4,g03-c2,,pass,EVENT_STATE_CONFLICT (fixed),phone 180..479 thừa đã bỏ; còn phone 99..128 khớp gaze=phone,,2026-12-07,1cd8a9d3deb2
 B,B5,g03-c2,,n/a,,chỉ c1 có bản gán độc lập (overlap),,2026-12-07,1cd8a9d3deb2
 B,B6,g03-c2,,pass,,unknown/outside không bị nối event (track outside 53..63 ghi unknown),,2026-12-07,1cd8a9d3deb2
@@ -36,16 +36,16 @@ A,A6,g03-c2r,,fail,MANUAL-FACE_UID-g03-c2,group đã sửa (BAD_GROUP fixed) nh�
 A,A7,g03-c2r,,,,,,,1cd8a9d3deb2
 A,A8,g03-c2r,,pass,,driver_id=drv-g03 (c2 đã sửa MISSING_DRIVER); permission_ref trong clips.csv; preflight PASS,,2026-12-07,1cd8a9d3deb2
 A,A1,g03-c3,,pass,,reports/after: 0 flag error/blocker; không có SCHEMA_ENUM / EYE_AGGREGATE_MISMATCH,,2026-12-07,1cd8a9d3deb2
-A,A2,g03-c3,,,,,,,1cd8a9d3deb2
-A,A3,g03-c3,,,,,,,1cd8a9d3deb2
+A,A2,g03-c3,,pass,,"f124 half, f125-139 closed, f140-141 half khớp hình (sau kính trong)",AI-assist (cần người duyệt),2026-12-07,1cd8a9d3deb2
+A,A3,g03-c3,,pass,,"tay che mắt trái f174-192 -> occluded; kính râm f228-254 -> occluded, gaze unknown; khẩu trang f296-329, f360-394 -> mouth occluded, yawn_event unknown",AI-assist (cần người duyệt),2026-12-07,1cd8a9d3deb2
 A,A4,g03-c3,,pass,,clips.csv modality=synthetic_rgb; không ghi ảnh xám thành NIR,,2026-12-07,1cd8a9d3deb2
 A,A5,g03-c3,,pass,,review_reason có ở mọi đoạn unknown/occluded (work/after/unknown.csv); không có flag thiếu review_reason,,2026-12-07,1cd8a9d3deb2
 A,A6,g03-c3,,pass,VISIBILITY_MIN (false_positive),group sửa xong; mattrai f178 occluded+hand đúng guideline 4.3,,2026-12-07,1cd8a9d3deb2
-A,A7,g03-c3,,,,,,,1cd8a9d3deb2
+A,A7,g03-c3,,pass,,"overlay f178 (tay che, occluded ước lượng), f233 (kính râm, mắt outside), f319 (khẩu trang, môi outside, mũi 12-13 occluded)",AI-assist (cần người duyệt),2026-12-07,1cd8a9d3deb2
 A,A8,g03-c3,,pass,,driver_id=drv-g03 (c2 đã sửa MISSING_DRIVER); permission_ref trong clips.csv; preflight PASS,,2026-12-07,1cd8a9d3deb2
 B,B1,g03-c3,,pass,,mọi event trong 0..479 (work/after/events.csv),,2026-12-07,1cd8a9d3deb2
 B,B2,g03-c3,,pass,,"event confirmed đủ ngưỡng (eyes_closed 16, yawn/phone 30 frame); đoạn ngắn ở biên là pending",,2026-12-07,1cd8a9d3deb2
-B,B3,g03-c3,,,,,,,1cd8a9d3deb2
+B,B3,g03-c3,,pass,,"yawn 55..84 khớp frame há miệng (f54, f85 đóng)",AI-assist (cần người duyệt),2026-12-07,1cd8a9d3deb2
 B,B4,g03-c3,,pass,,không có EVENT_STATE_CONFLICT,,2026-12-07,1cd8a9d3deb2
 B,B5,g03-c3,,n/a,,chỉ c1 có bản gán độc lập (overlap),,2026-12-07,1cd8a9d3deb2
 B,B6,g03-c3,,pass,EVENT_DURATION (false_positive),"eyes_closed chạm biên cuối -> pending, không tính positive",,2026-12-07,1cd8a9d3deb2

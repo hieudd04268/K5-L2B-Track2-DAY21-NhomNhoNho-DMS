@@ -49,6 +49,15 @@ face 33 % (lỗi `face_uid` c2 chưa sửa).
 * **c2 — `face_uid` rỗng.** `check` không có luật cho trường này; nhóm phát hiện khi đọc `faces.csv` (normalize sinh
   giá trị tạm `<ảnh>#g<n>`). Ghi `confirmed` trong review log, cần annotator c2 điền `g03-c2-drv` / `g03-c2r-drv` và
   export lại.
+* **Bẫy ngưỡng event (xem trực quan).** c1 nhắm mắt 71..85 (15 frame) và c3 125..139 (15 frame) để
+  `eyes_closed_event=false`; c1 há miệng 126..154 (29 frame) để `yawn_event=false`; c1 18..33 (16 frame) và c3 yawn
+  55..84 (30 frame) là `true`. Biên đều khớp frame trên video.
+* **Che khuất ở c3.** Tay che mắt trái 174..192 → `eye=occluded`, `eyes_closed_event=unknown`; kính râm 228..254 → hai
+  mắt occluded, `gaze=unknown`; khẩu trang 296..329 và 360..394 → `mouth=occluded`, `yawn_event=unknown`. Không nối event
+  qua đoạn unknown.
+* **Chưa phân xử xong.** c1 để `gaze=unknown` và `phone_event=unknown` suốt clip, trong khi c2/c3 gán `road` cho cùng tư
+  thế nhìn thẳng (`MANUAL-GAZE-g03-c1`). c2 để `head=front` khi nhìn gương/sang bên, nhưng ảnh chỉ xoay nhẹ
+  (`MANUAL-HEAD-g03-c2`). Cả hai ghi `unresolved`, không tính vào tỉ lệ lỗi đã xác nhận.
 * **Ảnh thật LaPa.** c1r mặt nghiêng (2 điểm occluded), c2r bị che (26 điểm outside), c3r biểu cảm mạnh (50 visible).
 
 ## 3. Đồng thuận giữa hai người gán c1
@@ -62,8 +71,9 @@ nên `normalize` dừng với blocker `BAD_FRAME_MAP` thay vì đoán clip. Nhó
 
 * Chưa có `agreement.json` nên tầng QC "độc lập + phân xử" chưa có số liệu, quyết định QC phải là Hold.
 * Lỗi `face_uid` c2 chưa sửa; `check` không bắt lỗi này, nên số flag sau sửa (0 error) đánh giá thấp lỗi còn lại.
-* Phiếu QC chỉ điền các mục kiểm được từ dữ liệu export và flag. Các mục cần nhìn ảnh/video (A2 ngưỡng mắt, A3 kính/khẩu
-  trang, A7 vị trí landmark, B3 biên event, B5 overlap c1) để trống cho reviewer xem trên CVAT.
+* Review trực quan (A2, A3, A7, B3 trong phiếu QC) xem các frame chuyển trạng thái và overlay landmark trên 9 ảnh tổng
+  hợp, có AI hỗ trợ; cột `reviewer` ghi rõ cần người duyệt. Chưa xem từng frame giữa hai lần chuyển trạng thái.
+* A7 của 3 ảnh thật LaPa và B5 (overlap c1) còn trống: ảnh thật không đưa ra công cụ ngoài, overlap chưa có số liệu.
 * Số lỗi ở tầng state lần 1 bị chi phối bởi một lỗi thuộc tính track (`driver_id`) lặp trên mọi frame; nó không phản
   ánh chất lượng gán state từng frame.
 * ZIP c1 sau sửa giống hệt lần 1 vì c1 không có flag error; không có nghĩa c1 đã được review trực quan đầy đủ.

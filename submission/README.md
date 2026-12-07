@@ -41,7 +41,8 @@ task, frame, nhãn. Có thể kiểm lại bằng `python scripts/sanitize_expor
 | `exports/before`, `exports/after` | Đủ 6 ZIP mỗi lượt, đã làm sạch thông tin tài khoản. |
 | `normalized/` | Từ `exports/after`, không còn clip thiếu. |
 | `qc/before`, `qc/after` | 12 flag (10 error) → 3 flag (0 error, 3 review). |
-| `qc/review_log.csv` | 14 dòng: 10 `fixed`, 3 `false_positive`, 1 `confirmed` (face_uid c2). |
+| `qc/review_log.csv` | 16 dòng: 10 `fixed`, 3 `false_positive`, 1 `confirmed` (face_uid c2), 2 `unresolved` (gaze c1, head c2). |
+| `qc/qc_form.csv` | 50/54 mục đã điền; còn A7 của 3 ảnh LaPa và B5 của c1. |
 | `qc/agreement.json` | **Chưa có**: bản `day21-g03-state-g03-c1-r2.zip` hiện là export theo job (thiếu tên task) nên `normalize` báo `BAD_FRAME_MAP`. Đang chờ export lại theo task. |
 | `qc/qc_summary.json` | Trước: Hold, sau: Hold, vì chưa phân xử với bản gán độc lập (`reference_ok: false`). |
 
