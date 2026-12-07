@@ -50,7 +50,7 @@ task, frame, nhãn. Có thể kiểm lại bằng `python scripts/sanitize_expor
 
 | Thành viên | Vai | Đóng góp |
 |---|---|---|
-| hieudd04268 | Annotator A, data engineer | Gán c1 (state + landmark), gom ZIP cả nhóm, làm sạch ZIP, chạy `normalize`/`check`, viết review log và phiếu QC. |
-| baodu1204 | Annotator B | Gán c2, sửa thiếu `driver_id`, bỏ đoạn `phone_event` thừa 180..479, gom group landmark c2. |
-| NgoXuanTung | Annotator C | Gán c3, gom group landmark c3, gán `mattrai` bị tay che ở f178 là occluded + hand. |
-| Thao Phuong | Annotator độc lập | Gán độc lập c1 (`-r2`: video + 3 ảnh tổng hợp), cập nhật state/event và landmark bản `-r2`. |
+| Đinh Đức Hiếu | Annotator A, data engineer | Gán c1 (state + landmark), gom ZIP cả nhóm, làm sạch ZIP, chạy `normalize`/`check`, viết review log và phiếu QC. |
+| Lê Duy Bảo | Annotator B | Gán c2, sửa thiếu `driver_id`, bỏ đoạn `phone_event` thừa 180..479, gom group landmark c2. |
+| Ngô Xuân Tùng | Annotator C | Gán c3, gom group landmark c3, gán `mattrai` bị tay che ở f178 là occluded + hand. |
+| Doãn Phương Thảo | Annotator độc lập | Gán độc lập c1 (`-r2`: video + 3 ảnh tổng hợp), cập nhật state/event và landmark bản `-r2`. |
