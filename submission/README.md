@@ -1,0 +1,55 @@
+# Day 21 · DMS — nhóm g03 (NhomNhoNho)
+
+Phiên bản: **CVAT 2.82.0, dms_lab 1.1.0, guideline dms-lab-v1.1**, manifest `1cd8a9d3deb2`.
+
+## Lệnh chạy lại
+
+Chạy từ gốc repo, sau khi giải nén gói nhóm `day21-g03` vào `data/` và đặt các ZIP vào `exports/`.
+
+```powershell
+python -m dms_lab preflight --cvat on
+
+# Lần 1 (data engineer gom 6 ZIP của A, B, C)
+python scripts/sanitize_exports.py exports/before
+python -m dms_lab normalize --input exports/before --out work/before
+python -m dms_lab check --input work/before --out reports/before
+
+# Sau khi sửa trên CVAT (mỗi annotator export vào thư mục mới)
+python -m dms_lab export --out exports/after
+python scripts/sanitize_exports.py exports/after
+python -m dms_lab normalize --input exports/after --out work/after
+python -m dms_lab check --input work/after --out reports/after
+
+# Overlap c1 (người gán độc lập)
+python -m dms_lab export --replica 2 --out exports/overlap
+python scripts/sanitize_exports.py exports/overlap
+python -m dms_lab normalize --input exports/overlap --out work/overlap
+python -m dms_lab compare --ref work/after --pred work/overlap --intersect --out qc/agreement.json
+
+# Quyết định QC và phiếu QC
+python -m dms_lab qc --input qc/qc_input_after.yaml --before qc/qc_input_before.yaml --out qc/qc_summary.json
+python -m dms_lab qc --form-template qc/qc_form.csv
+```
+
+`scripts/sanitize_exports.py` xoá `username`, `email`, `first_name`, `last_name` trong `annotations.xml` và giữ nguyên
+task, frame, nhãn. Có thể kiểm lại bằng `python scripts/sanitize_exports.py --check submission/exports`.
+
+## Trạng thái bài nộp
+
+| Phần | Trạng thái |
+|---|---|
+| `exports/before`, `exports/after` | Đủ 6 ZIP mỗi lượt, đã làm sạch thông tin tài khoản. |
+| `normalized/` | Từ `exports/after`, không còn clip thiếu. |
+| `qc/before`, `qc/after` | 12 flag (10 error) → 3 flag (0 error, 3 review). |
+| `qc/review_log.csv` | 14 dòng: 10 `fixed`, 3 `false_positive`, 1 `confirmed` (face_uid c2). |
+| `qc/agreement.json` | **Chưa có**: bản `day21-g03-state-g03-c1-r2.zip` hiện là export theo job (thiếu tên task) nên `normalize` báo `BAD_FRAME_MAP`. Đang chờ export lại theo task. |
+| `qc/qc_summary.json` | Trước: Hold, sau: Hold, vì chưa phân xử với bản gán độc lập (`reference_ok: false`). |
+
+## Đóng góp
+
+| Thành viên | Vai | Đóng góp |
+|---|---|---|
+| hieudd04268 | Annotator A, data engineer | Gán c1 (state + landmark), gom ZIP cả nhóm, làm sạch ZIP, chạy `normalize`/`check`, viết review log và phiếu QC. |
+| baodu1204 | Annotator B | Gán c2, sửa thiếu `driver_id`, bỏ đoạn `phone_event` thừa 180..479, gom group landmark c2. |
+| NgoXuanTung | Annotator C | Gán c3, gom group landmark c3, gán `mattrai` bị tay che ở f178 là occluded + hand. |
+| Thao Phuong | Annotator độc lập | Gán độc lập c1 (`-r2`: video + 3 ảnh tổng hợp), cập nhật state/event và landmark bản `-r2`. |

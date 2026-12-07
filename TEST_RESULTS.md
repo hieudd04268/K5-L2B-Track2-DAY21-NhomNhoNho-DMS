@@ -1,5 +1,17 @@
 # Test results (run for real, 2026-11-30)
 
+## Nhóm g03, ngày 07/12/2026
+
+Windows 11, Python trong `.venv`, CVAT 2.82.0 (Docker, localhost:8080), dms_lab 1.1.0.
+
+| Phần kiểm | Kết quả |
+|---|---|
+| `python -m pytest -q` | 83 passed, 1 skipped, 1 failed: `test_report_html_escapes` lỗi `UnicodeDecodeError` vì Windows mặc định đọc file bằng cp1252. Chạy với `PYTHONUTF8=1`: 84 passed, 1 skipped. |
+| `demo rehearse --mode offline` | PASS (chỉ chứng minh pipeline trên fixture tổng hợp, không phải lượt live). |
+| `demo rehearse --mode live` | Chưa chạy. |
+| Bài nộp g03 | `normalize`/`check` lần 1: 12 flag, 0 blocker. Sau sửa: 3 flag review, 0 error. `normalize` overlap: blocker `BAD_FRAME_MAP` (bản c1-r2 state export theo job), chưa chạy `compare`. |
+| CVAT local | `cvat_redis_inmem` khởi động lại liên tục do file AOF hỏng 195 byte cuối; sửa bằng `redis-check-aof --fix` (đã sao lưu volume), sau đó export c1 thành công. |
+
 Machine: macOS 26 (Darwin 25.5, Apple Silicon). CVAT Community 2.75.1 (Docker, localhost:8080). No GPU.
 
 ## Kiểm lại sau khi sửa xác thực và rubric ngày 06/12/2026

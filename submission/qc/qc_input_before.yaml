@@ -1,0 +1,13 @@
+# Lần 1 (exports/before). Mẫu số theo tầng, không cộng chéo tầng.
+# A_state_frames: frame của 3 clip có ít nhất 1 lỗi đã xác nhận (c2: driver_id rỗng 480 frame, trong đó phone_event sai 180..479).
+# A_landmark_points: điểm thuộc skeleton không cùng group với box face (8 mặt c2/c2r/c3/c3r x 50 điểm).
+# A_landmark_faces: box face sai (group_id=0 và face_uid rỗng) trên 12 mặt.
+# B_events: event phát hiện ở lần 1; lỗi = phone c2 180..479 (thừa). Event pending ở biên không tính.
+layers:
+  - {name: A_state_frames, sample_n: 1440, confirmed_errors: 480}
+  - {name: A_landmark_points, sample_n: 600, confirmed_errors: 400, systemic: true}
+  - {name: A_landmark_faces, sample_n: 12, confirmed_errors: 8, systemic: true}
+  - {name: B_events, sample_n: 6, confirmed_errors: 1, critical_unresolved: 0}
+permission_ok: true
+reference_ok: false       # lần 1 chưa phân xử với bản gán độc lập c1-r2
+review_complete: false
