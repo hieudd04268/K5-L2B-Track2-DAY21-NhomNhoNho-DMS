@@ -1,10 +1,10 @@
-# Day 21 · DMS — nhóm g03 (NhomNhoNho)
+# Day 21 DMS - nhóm g03 (NhomNhoNho)
 
-Phiên bản: **CVAT 2.82.0, dms_lab 1.1.0, guideline dms-lab-v1.1**, manifest `1cd8a9d3deb2`.
+Phiên bản: CVAT 2.82.0, dms_lab 1.1.0, guideline dms-lab-v1.1 (manifest `1cd8a9d3deb2`).
 
 ## Lệnh chạy lại
 
-Chạy từ gốc repo, sau khi giải nén gói nhóm `day21-g03` vào `data/` và đặt các ZIP vào `exports/`.
+Chạy ở thư mục gốc repo, sau khi giải nén gói nhóm `day21-g03` vào `data/` và chép ZIP vào `exports/`.
 
 ```powershell
 python -m dms_lab preflight --cvat on
@@ -33,20 +33,20 @@ python -m dms_lab qc --input qc/qc_input_after.yaml --before qc/qc_input_before.
 python -m dms_lab qc --form-template qc/qc_form.csv
 ```
 
-`scripts/sanitize_exports.py` xoá `username`, `email`, `first_name`, `last_name` trong `annotations.xml` và giữ nguyên
-task, frame, nhãn. Có thể kiểm lại bằng `python scripts/sanitize_exports.py --check submission/exports`.
+Script `scripts/sanitize_exports.py` dùng để xoá `username`, `email`, `first_name`, `last_name` trong `annotations.xml`
+trước khi commit (task, frame và nhãn giữ nguyên). Kiểm lại bằng `python scripts/sanitize_exports.py --check submission/exports`.
 
-## Trạng thái bài nộp
+## Tình trạng bài nộp
 
 | Phần | Trạng thái |
 |---|---|
-| `exports/before`, `exports/after` | Đủ 6 ZIP mỗi lượt, đã làm sạch thông tin tài khoản. |
-| `normalized/` | Từ `exports/after`, không còn clip thiếu. |
+| `exports/before`, `exports/after` | Mỗi lượt đủ 6 ZIP, đã xoá thông tin tài khoản. |
+| `normalized/` | Chạy từ `exports/after`, đủ 3 clip. |
 | `qc/before`, `qc/after` | 12 flag (10 error) → 3 flag (0 error, 3 review). |
 | `qc/review_log.csv` | 16 dòng: 10 `fixed`, 3 `false_positive`, 1 `confirmed` (face_uid c2), 2 `unresolved` (gaze c1, head c2). |
 | `qc/qc_form.csv` | 51/54 mục đã điền; còn A7 của 3 ảnh LaPa. |
-| `qc/agreement.json`, `qc/disagreements.csv` | c1 vs c1-r2: state agreement 1,0; event tIoU 1,0; landmark 113/113 điểm so được trong dung sai, 37 điểm f28 lệch group ở bản r2 (phân xử: giữ bản A). Bản r2 state là export theo job, nên ánh xạ job 15 ghi trong `manifest/assignments.csv`. |
-| `qc/qc_summary.json` | Trước: Rework (batch), lỗi group hệ thống. Sau: Rework (batch), tầng box face 33 % do `face_uid` c2 chưa sửa. |
+| `qc/agreement.json`, `qc/disagreements.csv` | c1 so với c1-r2: state khớp 100 %, event tIoU 1,0, landmark 113/113 điểm so được nằm trong dung sai. 37 điểm ở f28 bản r2 quên Group, nhóm giữ bản gốc. Bản r2 state export từ job nên phải thêm job 15 vào `manifest/assignments.csv`. |
+| `qc/qc_summary.json` | Lần 1: Rework (batch) do lỗi group ở nhiều clip. Sau sửa: vẫn Rework (batch) vì `face_uid` c2 chưa sửa (tầng box face 33 %). |
 
 ## Đóng góp
 
